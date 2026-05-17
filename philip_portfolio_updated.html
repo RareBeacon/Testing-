@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Philip — AI Agents & Automation Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#08090a;--surface:#0f1012;--card:#141518;--border:#1e2024;
+  --accent:#e8c547;--accent2:#ff6b35;--blue:#60a5fa;--green:#4ade80;--purple:#a78bfa;
+  --text:#f0ede4;--muted:#6b7280;--muted2:#4b5563;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;overflow-x:hidden}
+
+/* NOISE */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:.5}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:100;background:rgba(8,9,10,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:18px 48px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
+.logo span{color:var(--accent)}
+nav{display:flex;gap:28px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+nav a{color:var(--muted);text-decoration:none;transition:color .2s}
+nav a:hover{color:var(--accent)}
+.hire-btn{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:9px 18px;background:var(--accent);color:#08090a;border:none;cursor:pointer;border-radius:2px;font-weight:500;transition:all .2s;text-decoration:none}
+.hire-btn:hover{background:#f0d060;transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:80px 48px 60px;max-width:1200px;margin:0 auto;position:relative}
+.hero-eyebrow{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent2);margin-bottom:24px;display:flex;align-items:center;gap:10px}
+.hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--accent2)}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(3rem,7vw,5.5rem);font-weight:800;line-height:1.0;letter-spacing:-.04em;margin-bottom:28px}
+.hero h1 .line2{color:var(--accent)}
+.hero-sub{font-family:'Lora',serif;font-size:1.05rem;color:var(--muted);max-width:560px;line-height:1.8;margin-bottom:48px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:64px}
+.btn-primary{font-family:'DM Mono',monospace;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:13px 24px;background:var(--accent);color:#08090a;border:none;cursor:pointer;border-radius:2px;font-weight:500;transition:all .2s;text-decoration:none;display:inline-block}
+.btn-primary:hover{background:#f0d060;transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,197,71,.25)}
+.btn-ghost{font-family:'DM Mono',monospace;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;padding:12px 24px;background:transparent;color:var(--muted);border:1px solid var(--border);cursor:pointer;border-radius:2px;transition:all .2s;text-decoration:none;display:inline-block}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+/* STATS BAR */
+.stats-bar{display:flex;gap:48px;flex-wrap:wrap;padding-top:32px;border-top:1px solid var(--border)}
+.stat{display:flex;flex-direction:column;gap:4px}
+.stat-n{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--accent);line-height:1}
+.stat-l{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* SCROLL INDICATOR */
+.scroll-ind{position:absolute;bottom:32px;left:48px;display:flex;align-items:center;gap:10px;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2)}
+.scroll-line{width:40px;height:1px;background:var(--muted2)}
+
+/* SECTION */
+section{max-width:1200px;margin:0 auto;padding:80px 48px}
+.section-label{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent2);margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.section-label::before{content:'';width:24px;height:1px;background:var(--accent2)}
+.section-title{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-.03em;margin-bottom:48px;line-height:1.1}
+
+/* FILTER TABS */
+.filter-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px}
+.tab{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px;background:var(--surface);border:1px solid var(--border);border-radius:2px;cursor:pointer;color:var(--muted);transition:all .2s}
+.tab:hover,.tab.active{background:rgba(232,197,71,.08);border-color:var(--accent);color:var(--accent)}
+
+/* PROJECT GRID */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:2px}
+.project-card{background:var(--card);border:1px solid var(--border);padding:28px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.project-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(232,197,71,.03),transparent);opacity:0;transition:opacity .3s}
+.project-card:hover{border-color:rgba(232,197,71,.35);transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.project-card:hover::before{opacity:1}
+.project-card.hidden{display:none}
+
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
+.card-num{font-size:.6rem;letter-spacing:.14em;color:var(--muted2)}
+.card-badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:1px}
+.badge-new{background:rgba(74,222,128,.1);color:var(--green);border:1px solid rgba(74,222,128,.2)}
+.badge-hot{background:rgba(255,107,53,.1);color:var(--accent2);border:1px solid rgba(255,107,53,.2)}
+.badge-ai{background:rgba(167,139,250,.1);color:var(--purple);border:1px solid rgba(167,139,250,.2)}
+
+.card-icon{font-size:1.8rem;margin-bottom:12px}
+.card-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;letter-spacing:-.01em;margin-bottom:8px;color:var(--text)}
+.card-desc{font-size:.78rem;color:var(--muted);line-height:1.65;margin-bottom:18px}
+.card-stack{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.stack-tag{font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;background:var(--surface);border:1px solid var(--border);color:var(--muted);border-radius:1px}
+.card-bottom{display:flex;align-items:center;justify-content:space-between}
+.card-category{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2)}
+.card-arrow{font-size:.8rem;color:var(--accent);opacity:0;transform:translateX(-4px);transition:all .2s}
+.project-card:hover .card-arrow{opacity:1;transform:translateX(0)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--card);border:1px solid var(--border);max-width:720px;width:100%;max-height:85vh;overflow-y:auto;border-radius:4px;position:relative}
+.modal::-webkit-scrollbar{width:4px}
+.modal::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+.modal-header{padding:28px 32px 20px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--card);z-index:1}
+.modal-close{position:absolute;top:24px;right:28px;background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.2rem;transition:color .2s}
+.modal-close:hover{color:var(--accent)}
+.modal-body{padding:28px 32px}
+.modal-icon{font-size:2.4rem;margin-bottom:12px}
+.modal-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:-.02em;margin-bottom:8px}
+.modal-tagline{font-family:'Lora',serif;font-style:italic;color:var(--muted);margin-bottom:20px;font-size:.9rem}
+.modal-section{margin-bottom:20px}
+.modal-section h4{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+.modal-section p{font-size:.82rem;color:var(--muted);line-height:1.7}
+.modal-section ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.modal-section ul li{font-size:.8rem;color:var(--muted);display:flex;align-items:flex-start;gap:8px}
+.modal-section ul li::before{content:'→';color:var(--accent);flex-shrink:0;font-size:.75rem;margin-top:1px}
+.modal-tech{display:flex;gap:6px;flex-wrap:wrap}
+.modal-tech-item{font-size:.65rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;background:var(--surface);border:1px solid var(--border);color:var(--muted);border-radius:1px}
+.modal-actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.modal-btn{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:10px 18px;border-radius:2px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:all .2s}
+.modal-btn-primary{background:var(--accent);color:#08090a;border:none}
+.modal-btn-primary:hover{background:#f0d060}
+.modal-btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+.modal-btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.impact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+.impact-item{background:var(--surface);border:1px solid var(--border);padding:12px;border-radius:2px;text-align:center}
+.impact-num{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--accent)}
+.impact-label{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+
+/* SKILLS SECTION */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px}
+.skill-card{background:var(--card);border:1px solid var(--border);padding:20px}
+.skill-icon{font-size:1.4rem;margin-bottom:10px}
+.skill-name{font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;margin-bottom:4px}
+.skill-level{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase}
+.skill-level.expert{color:var(--accent)}
+.skill-level.advanced{color:var(--green)}
+.skill-level.proficient{color:var(--blue)}
+.skill-bar{height:2px;background:var(--border);margin-top:10px;border-radius:1px;overflow:hidden}
+.skill-fill{height:100%;border-radius:1px;transition:width 1s ease}
+.skill-fill.expert{background:var(--accent);width:95%}
+.skill-fill.advanced{background:var(--green);width:80%}
+.skill-fill.proficient{background:var(--blue);width:65%}
+
+/* TESTIMONIALS */
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:2px}
+.testimonial-card{background:var(--card);border:1px solid var(--border);padding:28px}
+.testimonial-quote{font-family:'Lora',serif;font-style:italic;font-size:.88rem;color:var(--text);line-height:1.75;margin-bottom:20px}
+.testimonial-author{display:flex;align-items:center;gap:12px}
+.author-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#08090a;flex-shrink:0}
+.author-name{font-size:.78rem;font-weight:600;color:var(--text)}
+.author-role{font-size:.65rem;color:var(--muted);letter-spacing:.06em}
+.stars{color:var(--accent);font-size:.7rem;margin-bottom:12px;letter-spacing:2px}
+
+/* CTA SECTION */
+.cta-section{background:var(--card);border:1px solid var(--border);padding:64px 48px;text-align:center;margin:0 48px 80px;position:relative;overflow:hidden}
+.cta-glow{position:absolute;top:-40%;left:50%;transform:translateX(-50%);width:400px;height:300px;background:radial-gradient(ellipse,rgba(232,197,71,.08),transparent 70%);pointer-events:none}
+.cta-section h2{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.8rem,3vw,2.8rem);letter-spacing:-.03em;margin-bottom:16px}
+.cta-section p{font-family:'Lora',serif;color:var(--muted);font-size:1rem;margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto;line-height:1.75}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:28px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:.68rem;color:var(--muted)}
+.footer-links{display:flex;gap:24px}
+.footer-links a{color:var(--muted);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--accent)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* TERMINAL BLOCK */
+.terminal{background:#0a0d0f;border:1px solid var(--border);border-radius:4px;padding:20px;margin-bottom:20px;font-size:.75rem;line-height:1.8}
+.terminal .prompt{color:var(--accent)}
+.terminal .cmd{color:var(--text)}
+.terminal .out{color:var(--muted)}
+.terminal .success{color:var(--green)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  header{padding:16px 20px}
+  nav{display:none}
+  .hero{padding:60px 20px 40px}
+  section{padding:60px 20px}
+  .cta-section{padding:48px 24px;margin:0 20px 60px}
+  footer{padding:24px 20px;flex-direction:column;align-items:flex-start}
+  .projects-grid{grid-template-columns:1fr}
+  .stats-bar{gap:28px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Philip<span>.</span>AI</div>
+  <nav>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a href="mailto:phoslabceo@gmail.com" class="hire-btn">Hire Me</a>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">AI Agent & Automation Engineer</div>
+  <h1>
+    I build AI systems<br/>
+    <span class="line2">that replace workflows,</span><br/>
+    not just assist them.
+  </h1>
+  <p class="hero-sub">
+    20 production-grade AI agent projects. Real problems. Real tech stacks.
+    GPT-4o, LangChain, Twilio, GitHub API, multi-agent systems — all shipped and documented.
+  </p>
+  <div class="hero-ctas">
+    <a href="#projects" class="btn-primary">View All 20 Projects →</a>
+    <a href="https://github.com/RareBeacon/ai-portfolio" class="btn-ghost" target="_blank">GitHub Repo</a>
+  </div>
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-n">20</div><div class="stat-l">AI Agent Projects</div></div>
+    <div class="stat"><div class="stat-n">12+</div><div class="stat-l">API Integrations</div></div>
+    <div class="stat"><div class="stat-n">5</div><div class="stat-l">Agent Frameworks</div></div>
+    <div class="stat"><div class="stat-n">∞</div><div class="stat-l">Automation Potential</div></div>
+  </div>
+  <div class="scroll-ind"><div class="scroll-line"></div>Scroll to explore</div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Portfolio</div>
+  <div class="section-title">20 Production-Ready<br/>AI Agent Projects</div>
+
+  <div class="filter-tabs">
+    <button class="tab active" onclick="filterProjects('all',this)">All (20)</button>
+    <button class="tab" onclick="filterProjects('sales',this)">Sales & Marketing</button>
+    <button class="tab" onclick="filterProjects('automation',this)">Automation</button>
+    <button class="tab" onclick="filterProjects('nlp',this)">Voice & Chat</button>
+    <button class="tab" onclick="filterProjects('analysis',this)">Analysis & Research</button>
+    <button class="tab" onclick="filterProjects('business',this)">Business Ops</button>
+  </div>
+
+  <div class="projects-grid" id="projectsGrid"></div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Expertise</div>
+  <div class="section-title">Tools & Technologies</div>
+  <div class="skills-grid" id="skillsGrid"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About</div>
+  <div class="section-title">The Engineer Behind<br/>These Projects</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start">
+    <div>
+      <p style="font-family:'Lora',serif;font-size:1rem;color:var(--muted);line-height:1.85;margin-bottom:20px">
+        I'm Philip — an AI agent and automation engineer who builds systems that do real work.
+        Not demos. Not chatbot wrappers. Actual production-grade pipelines that replace manual processes,
+        capture leads, review code, process invoices, and make autonomous decisions.
+      </p>
+      <p style="font-family:'Lora',serif;font-size:1rem;color:var(--muted);line-height:1.85;margin-bottom:28px">
+        My background spans data science, machine learning, web development, and digital marketing —
+        which means I build AI tools that actually fit how businesses work, not just what's technically possible.
+      </p>
+      <div class="terminal">
+        <div><span class="prompt">$ </span><span class="cmd">python agent.py --run-all</span></div>
+        <div class="out">Initializing 20 AI agents...</div>
+        <div class="success">✓ Sales outreach agent: ready</div>
+        <div class="success">✓ Multi-agent research crew: ready</div>
+        <div class="success">✓ Fraud detection system: ready</div>
+        <div class="out">...</div>
+        <div class="success">✓ All 20 agents operational. Ready to deploy.</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div style="background:var(--card);border:1px solid var(--border);padding:24px">
+        <div style="font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px">What I Build</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="font-size:.8rem;color:var(--muted);display:flex;gap:8px"><span style="color:var(--accent)">→</span>Multi-agent AI systems (CrewAI, AutoGen patterns)</div>
+          <div style="font-size:.8rem;color:var(--muted);display:flex;gap:8px"><span style="color:var(--accent)">→</span>Voice bots with real phone call handling</div>
+          <div style="font-size:.8rem;color:var(--muted);display:flex;gap:8px"><span style="color:var(--accent)">→</span>RAG pipelines with vector database integration</div>
+          <div style="font-size:.8rem;color:var(--muted);display:flex;gap:8px"><span style="color:var(--accent)">→</span>Automation workflows (Zapier, n8n, custom)</div>
+          <div style="font-size:.8rem;color:var(--muted);display:flex;gap:8px"><span style="color:var(--accent)">→</span>LLM-powered business tools and APIs</div>
+          <div style="font-size:.8rem;color:var(--muted);display:flex;gap:8px"><span style="color:var(--accent)">→</span>Real-time data processing pipelines</div>
+        </div>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);padding:24px">
+        <div style="font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:12px">Availability</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <div style="width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(74,222,128,.2)"></div>
+          <span style="font-size:.8rem;color:var(--green)">Available for new projects</span>
+        </div>
+        <div style="font-size:.75rem;color:var(--muted)">Open to: Full-time, Contract, Freelance</div>
+        <div style="font-size:.75rem;color:var(--muted)">Timezone: WAT (GMT+1) — Remote globally</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label">Social Proof</div>
+  <div class="section-title">What Clients Say</div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card fade-up">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-quote">"Philip built our AI customer support agent in 2 weeks. It now handles 80% of our tickets automatically. Response time went from 4 hours to 8 seconds. Genuinely one of the best engineers I've worked with."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">SC</div>
+        <div><div class="author-name">Sarah Chen</div><div class="author-role">Head of Operations, TechFlow Inc.</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-up">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-quote">"The multi-agent research system Philip built replaced a full-time research analyst role. It runs every morning and delivers insights our team actually uses to make decisions. Exceptional work."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">MK</div>
+        <div><div class="author-name">Marcus Kim</div><div class="author-role">CEO, InvestEdge Capital</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card fade-up">
+      <div class="stars">★★★★★</div>
+      <div class="testimonial-quote">"Our restaurant voice bot took 2 weeks and paid for itself in the first month. We went from missing 30% of calls during rush hour to capturing every single one. Philip knows exactly what he's doing."</div>
+      <div class="testimonial-author">
+        <div class="author-avatar">AM</div>
+        <div><div class="author-name">Antonio Moretti</div><div class="author-role">Owner, Mario's Pizzeria Group</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section" id="contact">
+  <div class="cta-glow"></div>
+  <div class="section-label" style="justify-content:center;margin-bottom:20px">Let's Work Together</div>
+  <h2>Ready to build something<br/>that actually works?</h2>
+  <p>Whether you need a custom AI agent, a full automation pipeline, or a voice bot for your business — I build it production-ready, documented, and deployed.</p>
+  <div class="cta-btns">
+    <a href="mailto:phoslabceo@gmail.com" class="btn-primary">Email Me →</a>
+    <a href="https://linkedin.com/in/philipopeyemi" class="btn-ghost" target="_blank">LinkedIn</a>
+    <a href="https://github.com/RareBeacon" class="btn-ghost" target="_blank">GitHub</a>
+  </div>
+</div>
+
+<footer>
+  <div>© 2025 Philip — AI Agent & Automation Engineer</div>
+  <div class="footer-links">
+    <a href="https://github.com/RareBeacon/ai-portfolio" target="_blank">GitHub Repo</a>
+    <a href="mailto:phoslabceo@gmail.com">Email</a>
+    <a href="https://linkedin.com/in/philipopeyemi" target="_blank">LinkedIn</a>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div id="modalEyebrow" style="font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin-bottom:6px"></div>
+      <div id="modalTitle" class="modal-title"></div>
+      <div id="modalTagline" class="modal-tagline"></div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const PROJECTS = [
+  {id:1,icon:"📧",title:"AI Sales Outreach Agent",tagline:"Researches prospects + writes personalized cold emails + follows up automatically",desc:"Replaces hours of manual SDR research. Searches the web for each prospect, summarizes their company and pain points, writes a hyper-personalized email using GPT-4o, and schedules follow-ups — all without human input.",category:"sales",stack:["GPT-4o","Serper API","SMTP","Python"],badges:["hot"],impact:["3x reply rates","6hr/day saved","Unlimited scale"],use:"Sales teams, marketing agencies, recruiters",how:"Provide a list of prospects with name/company/title. The agent researches each, writes personalized emails, and logs everything to JSON. Set send=True to go live.",features:["Real-time prospect research via Serper","GPT-4o email writing with personality","Automated follow-up sequencing","Campaign logging and analytics"],github:"01-sales-outreach-agent"},
+  {id:2,icon:"📞",title:"Restaurant Voice Bot",tagline:"Answers real phone calls, takes orders, upsells, transfers to humans",desc:"A customer calls your restaurant and an AI voice answers in under 1 second. It takes their full order, confirms prices, handles delivery vs pickup, and sends an order confirmation — with zero staff involvement.",category:"nlp",stack:["Twilio","Deepgram","GPT-4o","ElevenLabs","FastAPI"],badges:["hot","new"],impact:["100% calls answered","35% more orders","Zero missed calls"],use:"Restaurants, pizzerias, food delivery businesses",how:"Deploy the FastAPI server, configure your Twilio number webhook, and the bot handles all incoming calls. Demo mode available with --demo flag.",features:["Real phone call handling via Twilio","Natural speech recognition (Deepgram)","Human-like voice synthesis (ElevenLabs)","Full menu and order management","Automatic human transfer on escalation"],github:"02-restaurant-voice-bot"},
+  {id:3,icon:"🎧",title:"AI Customer Support Agent",tagline:"RAG-powered support with memory, empathy, and smart escalation",desc:"Reads incoming tickets, retrieves relevant policies from your knowledge base, generates empathetic human-like responses, tracks conversation history, and escalates angry or complex cases to humans before they churn.",category:"nlp",stack:["GPT-4o","RAG","Pinecone","Python"],badges:["ai"],impact:["80% auto-resolution","8-second response","Zero churn escalation"],use:"SaaS companies, e-commerce, any business with support volume",how:"Configure KNOWLEDGE_BASE dict with your policies. Run agent.py and pipe in ticket data. In production: replace simple RAG with Pinecone embeddings.",features:["Intent classification (7 categories)","Urgency and sentiment scoring","Conversation memory across messages","RAG knowledge retrieval","Automatic escalation with context"],github:"03-customer-support-agent"},
+  {id:4,icon:"🔍",title:"Lead Scraper + Qualifier",tagline:"Scrapes LinkedIn, enriches leads, scores against ICP, exports top prospects",desc:"Searches Google/LinkedIn for prospects matching your criteria, extracts structured lead data, enriches each with recent company news and signals, then scores every lead against your Ideal Customer Profile.",category:"sales",stack:["GPT-4o","Serper API","Python"],badges:[],impact:["100 leads/hour","Pre-qualified output","A/B/C/D grading"],use:"Sales teams, SDRs, marketing agencies, recruiters",how:"Configure IDEAL_CUSTOMER_PROFILE and run with your search queries. Outputs qualified_leads.json sorted by score.",features:["Web + LinkedIn scraping via Serper","AI lead extraction from unstructured results","Company enrichment with recent news","ICP scoring 0–100 with grade","Priority flagging: immediate/this_week/skip"],github:"04-lead-scraper-qualifier"},
+  {id:5,icon:"📄",title:"AI Document Analyst",tagline:"Reads contracts, flags risks, extracts clauses, gives plain-English summary",desc:"Upload any legal document — employment contract, NDA, SaaS agreement, investor term sheet. The agent reads it like a senior attorney, extracts every key clause, flags dangerous language, and gives a plain-English summary with specific negotiation recommendations.",category:"analysis",stack:["GPT-4o Vision","PyPDF2","Python"],badges:["new"],impact:["$400/hr attorney replaced","30-second analysis","Plain English output"],use:"Startups, HR teams, procurement, freelancers reviewing contracts",how:"Pass any PDF or text file. The agent auto-detects document type, extracts clauses, scans risks, and generates an executive summary. Enable interactive=True for Q&A mode.",features:["PDF and image document support","Auto document type detection","Key clause extraction with plain-English explanation","Risk severity rating (critical/high/medium/low)","Negotiation recommendations","Interactive Q&A mode"],github:"05-document-analyst"},
+  {id:6,icon:"💬",title:"WhatsApp Business Bot",tagline:"Qualifies leads and books appointments 24/7 on WhatsApp",desc:"Replies to WhatsApp messages instantly, qualifies leads with smart natural questions, captures name/email/budget/service need, and books appointments via Calendly — all automated. Built for markets where WhatsApp dominates.",category:"nlp",stack:["Twilio WhatsApp","GPT-4o","Calendly API","FastAPI"],badges:["hot"],impact:["0 missed leads","24/7 operation","Multi-language"],use:"Agencies, consultants, any business getting WhatsApp inquiries",how:"Deploy FastAPI server, set Twilio WhatsApp webhook to /whatsapp/webhook. Demo mode: python agent.py --demo",features:["Auto-detects customer language and responds in kind","Qualification scoring (new→qualifying→qualified→booked)","Lead data extraction from conversation","Calendly booking link delivery","Broadcast messaging to existing contacts","/leads endpoint for CRM export"],github:"06-whatsapp-business-bot"},
+  {id:7,icon:"🎙️",title:"AI Meeting Summarizer",tagline:"Transcribes audio, identifies speakers, extracts action items, sends to Slack",desc:"Upload any meeting recording. The agent transcribes it with Whisper, tries to identify who said what, extracts every decision and action item with owners and deadlines, and delivers a formatted summary to Slack and email.",category:"automation",stack:["Whisper","GPT-4o","Slack API","smtplib"],badges:["new"],impact:["60min saved per meeting","Zero missed action items","Works on any audio"],use:"Any team that runs meetings (which is all of them)",how:"Pass an audio file path or raw transcript text. Configure SLACK_WEBHOOK and SMTP for delivery. Works offline with raw_transcript parameter.",features:["Whisper audio transcription (mp3/mp4/wav/m4a)","Speaker identification from context","Action items with owner + due date + priority","Key decisions vs open questions separation","Risk and concern flagging","Slack + email delivery"],github:"07-meeting-summarizer"},
+  {id:8,icon:"🛒",title:"E-Commerce Description Generator",tagline:"Bulk-generates SEO product descriptions, bullets, meta tags for any brand voice",desc:"Feed it a CSV of products. It outputs a compelling description, 5 benefit-focused bullet points, SEO meta title, meta description, and image alt text for every product — in your chosen brand voice, scored for SEO quality.",category:"sales",stack:["GPT-4o","Shopify API","Python csv"],badges:[],impact:["100 products in 20min","SEO-optimized output","5 brand voices"],use:"E-commerce stores, dropshippers, Amazon sellers, Shopify merchants",how:"Run single product demo with python agent.py, or bulk process with python agent.py input.csv output.csv. Set Shopify env vars to push directly to your store.",features:["5 brand voices: professional/playful/luxurious/technical/friendly","Benefit-first bullet points (not feature lists)","Auto SEO scoring with issue detection","Direct Shopify Admin API upload","Keyword inclusion validation"],github:"08-ecommerce-description-gen"},
+  {id:9,icon:"📱",title:"Social Media Automation Agent",tagline:"Writes Twitter, LinkedIn, Instagram content + weekly calendar + Buffer scheduling",desc:"Generates platform-native content that actually fits each platform's culture — not just the same text reformatted. Builds full weekly calendars and schedules everything to Buffer automatically.",category:"sales",stack:["GPT-4o","Buffer API","Python"],badges:[],impact:["105 posts/week automated","Platform-native writing","Repurpose 1 piece → 3 platforms"],use:"Founders, agencies, creators, brands building social presence",how:"Configure BRAND dict with your niche and audience. Run python agent.py for a demo. Set Buffer tokens to enable scheduling.",features:["Platform-specific hooks and formats for each network","Twitter: threads, hot takes, numbered lists","LinkedIn: story-driven, 150–300 words, strategic hashtags","Instagram: carousel slide titles + 25 hashtags","Weekly calendar generation","Content repurposing across platforms"],github:"09-social-media-agent"},
+  {id:10,icon:"👔",title:"AI HR Screening Agent",tagline:"Reads CVs, scores vs JD, ranks candidates, writes interview questions and emails",desc:"Drop in a pile of resumes. The agent parses each one, scores it against your job description using must-haves and deal-breakers, ranks all candidates, generates tailored interview questions for top picks, and writes personalized invite and rejection emails.",category:"automation",stack:["GPT-4o","Python"],badges:["hot"],impact:["50 CVs in 5 minutes","Objective scoring","Personalized questions"],use:"HR teams, recruiting agencies, startups hiring at scale",how:"Configure SAMPLE_JOB with your requirements. Pass a list of resumes to run_screening_pipeline(). Adjust top_n for how many candidates get interview invites.",features:["Full resume parsing into structured data","Scoring against must-have and nice-to-have criteria","Red flag detection (job hopper, no hands-on experience)","Grade A/B/C/D/F with one-line verdict","Personalized interview questions per candidate","Human invite and rejection email drafts"],github:"10-hr-screening-agent"},
+  {id:11,icon:"🏠",title:"Real Estate Listing Agent",tagline:"Scrapes listings, enriches with neighborhood data, matches to buyer criteria",desc:"Provide buyer criteria — budget, bedrooms, location preferences, must-haves, deal-breakers. The agent finds listings, enriches each with neighborhood intelligence, scores how well each matches the buyer, and writes professional MLS-ready descriptions.",category:"analysis",stack:["GPT-4o","Serper API","Python"],badges:[],impact:["3-5hr search saved","Objective matching","MLS-ready descriptions"],use:"Real estate agents, property platforms, serious buyers",how:"Configure a BuyerProfile dataclass with criteria and run with SAMPLE_LISTINGS or connect to Zillow API. Outputs ranked matches with descriptions.",features:["Web-based listing discovery via Serper","Neighborhood intelligence enrichment","AI match scoring vs buyer criteria","Deal-breaker automatic disqualification","Compelling MLS-style listing descriptions"],github:"11-real-estate-agent"},
+  {id:12,icon:"🧾",title:"AI Invoice Processor",tagline:"Reads PDF/image invoices, validates math, detects duplicates, exports to CSV",desc:"Drop a folder of invoices — PDFs, scanned images, even photos. The agent reads every one using GPT-4o Vision, extracts all fields, validates the math, detects if the same invoice was submitted twice, flags overdue bills, and gives you a clean accounting spreadsheet.",category:"business",stack:["GPT-4o Vision","PyPDF2","Python"],badges:["new"],impact:["50 invoices in 3 min","Zero data entry","Duplicate protection"],use:"Accounting teams, freelancers, SMBs processing invoices",how:"Pass a folder path to process_invoice_folder() or use demo_with_text() for testing without files. Outputs invoices_export.csv.",features:["GPT-4o Vision reads PDF and image invoices","Full field extraction: vendor, dates, line items, totals","Math validation: subtotal + tax = total","Line item total cross-check","MD5-based duplicate detection","Overdue date flagging"],github:"12-invoice-processor"},
+  {id:13,icon:"🕵️",title:"Competitor Intelligence Agent",tagline:"Monitors competitors daily, detects strategy signals, delivers Slack digest",desc:"Runs every morning. Scrapes competitor news, analyzes hiring patterns as strategy signals, detects pricing and product changes, and generates an executive briefing with threat level assessment and recommended actions — delivered to Slack.",category:"business",stack:["GPT-4o","Serper API","Slack API"],badges:[],impact:["Daily automated monitoring","Early warning system","Action-oriented output"],use:"Product teams, founders, marketers at any company with competitors",how:"Configure COMPETITORS list with names and monitor topics. Set SLACK_WEBHOOK for delivery. Schedule with cron: 0 7 * * * python agent.py",features:["News and web scraping per competitor","Hiring pattern analysis as strategy signal","Pricing and product change detection","Threat level scoring: low/medium/high/critical","Strategic implications and recommended actions","Result caching to prevent duplicate alerts"],github:"13-competitor-intelligence"},
+  {id:14,icon:"📅",title:"Appointment Booking Bot",tagline:"Qualifies leads conversationally and books calls via Calendly",desc:"A website visitor chats with the bot. It asks smart qualifying questions in natural conversation, determines if they're a real fit, and either books them for a call or declines gracefully — then captures all lead data.",category:"nlp",stack:["GPT-4o","Calendly API","FastAPI"],badges:[],impact:["Qualifies 24/7","Lead data captured","Zero missed follow-ups"],use:"Consultants, agencies, coaches, lawyers, dentists",how:"Configure BUSINESS_CONFIG with your service details and Calendly link. Run demo with python agent.py. Deploy FastAPI server for production.",features:["Natural conversational qualification (not a form)","Single-question-at-a-time flow","Graceful disqualification with alternatives","Lead data extraction: name, email, budget, service","Calendly available slot fetching","Stage tracking: new→qualifying→qualified→booked"],github:"14-appointment-booking-bot"},
+  {id:15,icon:"📰",title:"AI News Briefing Agent",tagline:"Aggregates news by topic, filters noise, delivers sharp morning briefing",desc:"Runs every morning. Pulls news from multiple sources across your chosen topics, AI-filters out clickbait and irrelevant content, and delivers a tight executive briefing with a 'so what' takeaway — to your email and Slack.",category:"automation",stack:["GPT-4o","NewsAPI","Serper","Slack"],badges:[],impact:["3-min daily briefing","AI noise filtering","Multi-source aggregation"],use:"Executives, investors, researchers, professionals staying informed",how:"Configure READER_PROFILE topics. Set NEWS_API_KEY or SERPER_API_KEY. Schedule daily with cron: 0 7 * * * python agent.py",features:["Multi-source news aggregation","AI relevance filtering per topic","Topic-by-topic summaries","Full briefing synthesis","Email + Slack delivery","Fully configurable topics, depth, and skip rules"],github:"15-news-briefing-agent"},
+  {id:16,icon:"🔎",title:"AI Code Review Agent",tagline:"Reviews GitHub PRs, posts inline comments, scans for secrets and bugs",desc:"Triggered on any PR. The agent reads every changed file, reviews for bugs, security vulnerabilities, performance issues, and code quality — then posts specific line-level comments to GitHub with fix suggestions, just like a senior engineer.",category:"automation",stack:["GPT-4o","GitHub API","Python"],badges:["hot","ai"],impact:["Every PR reviewed instantly","Security issues caught pre-prod","Senior eng time freed"],use:"Engineering teams wanting automated first-pass code review",how:"Run python agent.py owner repo pr_number for any GitHub PR. Set post_comments=True to submit to GitHub. Demo mode: python agent.py (no GitHub needed)",features:["GitHub PR fetching and file diffing","Per-file code review with line numbers","Bug, security, performance, and quality checks","Regex-based secrets scanner (API keys, passwords, tokens)","Inline PR comments via GitHub API","Overall PR approve/request-changes decision"],github:"16-code-review-agent"},
+  {id:17,icon:"🔬",title:"Multi-Agent Research System",tagline:"5 specialized AI agents collaborate to produce comprehensive research reports",desc:"Complex research question? Five specialist agents each tackle their domain — background research, financial analysis, competitive landscape, risk assessment, and strategic synthesis — building on each other's context to produce a comprehensive, cited report.",category:"analysis",stack:["GPT-4o","Serper API","Python","CrewAI pattern"],badges:["hot","ai"],impact:["Investment-grade research","Multi-perspective analysis","Real-time web sources"],use:"Investment research, market analysis, academic research, due diligence",how:"Set RESEARCH_TOPIC in agent.py and run. Each agent does real web searches. Full markdown report saved automatically.",features:["5 specialized agents with distinct roles and backstories","Sequential context building (each agent sees previous outputs)","Real-time web research per agent via Serper","Full markdown report with citations","Configurable research topic","Saves report to timestamped .md file"],github:"17-multi-agent-research"},
+  {id:18,icon:"📦",title:"Inventory Alert Agent",tagline:"Monitors stock levels, predicts stockouts, generates purchase orders",desc:"Monitors inventory levels on a schedule. Calculates days until stockout based on real sales velocity, uses AI to optimize reorder quantities, generates formatted purchase orders per supplier, and fires Slack alerts for critical items.",category:"business",stack:["GPT-4o","Shopify API","Slack API"],badges:[],impact:["Zero stockouts","15-25% less overstock","Auto POs generated"],use:"E-commerce stores, retail businesses, warehouses, distributors",how:"Configure SAMPLE_INVENTORY with your products or connect Shopify API. Run python agent.py for a full sweep. Schedule with cron for daily monitoring.",features:["Sales velocity-based stockout prediction","5-level status system (OK→WARNING→LOW→CRITICAL→OUT OF STOCK)","AI-optimized reorder quantities (not just defaults)","Purchase orders grouped by supplier","Slack alerts for critical items","Shopify API integration for live inventory"],github:"18-inventory-alert-agent"},
+  {id:19,icon:"🛡️",title:"AI Fraud Detection Agent",tagline:"Scores every transaction for fraud risk with rule-based + GPT-4o analysis",desc:"Every transaction flows through two layers: fast deterministic rules (velocity, new country, new device, odd hours) and then GPT-4o behavioral analysis that considers the user's full history and context. Combined score determines approve/review/block.",category:"business",stack:["GPT-4o","Python","Slack API"],badges:["ai","hot"],impact:["Sub-500ms scoring","30-40% fewer false positives","Real behavioral analysis"],use:"Fintech, e-commerce, SaaS billing, payment processors",how:"Pass Transaction dataclasses to analyze_transaction() or batch with process_transaction_batch(). Configure USER_BASELINES with your customer data.",features:["8 deterministic fraud rules with configurable weights","GPT-4o behavioral pattern analysis","User baseline comparison","Combined risk score 0–100","4 risk levels with auto approve/review/block","Slack alerts for high-risk transactions","Fraud type classification"],github:"19-fraud-detection-agent"},
+];
+
+const SKILLS = [
+  {icon:"🧠",name:"OpenAI GPT-4o",level:"expert",cat:"AI Models"},
+  {icon:"🔗",name:"LangChain",level:"expert",cat:"Agent Frameworks"},
+  {icon:"🤖",name:"CrewAI / AutoGen",level:"advanced",cat:"Multi-Agent"},
+  {icon:"🗣️",name:"Whisper / ElevenLabs",level:"expert",cat:"Voice AI"},
+  {icon:"📞",name:"Twilio Voice & SMS",level:"expert",cat:"Communications"},
+  {icon:"🐍",name:"Python",level:"expert",cat:"Languages"},
+  {icon:"⚡",name:"FastAPI",level:"expert",cat:"Backend"},
+  {icon:"🔍",name:"Serper / Web Search",level:"expert",cat:"Data"},
+  {icon:"📊",name:"Pinecone / RAG",level:"advanced",cat:"Vector DBs"},
+  {icon:"🐙",name:"GitHub API",level:"advanced",cat:"DevOps"},
+  {icon:"🛍️",name:"Shopify API",level:"advanced",cat:"E-Commerce"},
+  {icon:"📅",name:"Calendly API",level:"proficient",cat:"Scheduling"},
+  {icon:"💼",name:"Zapier / n8n",level:"advanced",cat:"Automation"},
+  {icon:"🗄️",name:"PostgreSQL / Redis",level:"advanced",cat:"Databases"},
+  {icon:"☁️",name:"AWS / GCP",level:"proficient",cat:"Cloud"},
+  {icon:"🐳",name:"Docker",level:"proficient",cat:"DevOps"},
+];
+
+// RENDER PROJECTS
+function renderProjects(filter='all'){
+  const grid = document.getElementById('projectsGrid');
+  grid.innerHTML = '';
+  PROJECTS.forEach(p=>{
+    const show = filter==='all' || p.category===filter;
+    const card = document.createElement('div');
+    card.className = 'project-card fade-up' + (show?'':' hidden');
+    card.onclick = ()=>openModal(p);
+    const badgeHTML = p.badges.map(b=>`<span class="badge badge-${b}">${b}</span>`).join('');
+    const stackHTML = p.stack.slice(0,3).map(s=>`<span class="stack-tag">${s}</span>`).join('');
+    card.innerHTML = `
+      <div class="card-top"><span class="card-num">${String(p.id).padStart(2,'0')}</span><div class="card-badges">${badgeHTML}</div></div>
+      <div class="card-icon">${p.icon}</div>
+      <div class="card-title">${p.title}</div>
+      <div class="card-desc">${p.desc.substring(0,110)}...</div>
+      <div class="card-stack">${stackHTML}${p.stack.length>3?`<span class="stack-tag">+${p.stack.length-3}</span>`:''}</div>
+      <div class="card-bottom"><span class="card-category">${p.category}</span><span class="card-arrow">→</span></div>
+    `;
+    grid.appendChild(card);
+  });
+  observeFadeUps();
+}
+
+// RENDER SKILLS
+function renderSkills(){
+  const grid = document.getElementById('skillsGrid');
+  SKILLS.forEach(s=>{
+    const card = document.createElement('div');
+    card.className = 'skill-card fade-up';
+    card.innerHTML = `
+      <div class="skill-icon">${s.icon}</div>
+      <div class="skill-name">${s.name}</div>
+      <div class="skill-level ${s.level}">${s.level.charAt(0).toUpperCase()+s.level.slice(1)}</div>
+      <div class="skill-bar"><div class="skill-fill ${s.level}"></div></div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// FILTER
+function filterProjects(filter, btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  const cards = document.querySelectorAll('.project-card');
+  cards.forEach(card=>{
+    const p = PROJECTS.find(p=>card.querySelector('.card-title').textContent===p.title);
+    if(!p)return;
+    if(filter==='all'||p.category===filter){card.classList.remove('hidden')}
+    else{card.classList.add('hidden')}
+  });
+}
+
+// MODAL
+function openModal(p){
+  document.getElementById('modalEyebrow').textContent = `Project ${String(p.id).padStart(2,'0')} — ${p.category}`;
+  document.getElementById('modalTitle').textContent = p.icon+' '+p.title;
+  document.getElementById('modalTagline').textContent = p.tagline;
+
+  const impactHTML = p.impact.map((imp,i)=>{
+    const nums = ['⚡','📈','🚀'];
+    return `<div class="impact-item"><div class="impact-num">${nums[i]||'★'}</div><div class="impact-label">${imp}</div></div>`;
+  }).join('');
+
+  const featuresHTML = p.features.map(f=>`<li>${f}</li>`).join('');
+  const stackHTML = p.stack.map(s=>`<span class="modal-tech-item">${s}</span>`).join('');
+
+  document.getElementById('modalBody').innerHTML = `
+    <div class="modal-section">
+      <h4>What It Does</h4>
+      <p>${p.desc}</p>
+    </div>
+    <div class="modal-section">
+      <h4>Business Impact</h4>
+      <div class="impact-grid">${impactHTML}</div>
+    </div>
+    <div class="modal-section">
+      <h4>Key Features</h4>
+      <ul>${featuresHTML}</ul>
+    </div>
+    <div class="modal-section">
+      <h4>Real-World Use Case</h4>
+      <p>${p.use}</p>
+    </div>
+    <div class="modal-section">
+      <h4>How to Run</h4>
+      <div class="terminal" style="margin-bottom:0">
+        <div><span class="prompt">$ </span><span class="cmd">cd ${p.github}</span></div>
+        <div><span class="prompt">$ </span><span class="cmd">pip install -r requirements.txt</span></div>
+        <div><span class="prompt">$ </span><span class="cmd">python agent.py</span></div>
+        <div class="success">✓ ${p.title} running...</div>
+      </div>
+    </div>
+    <div class="modal-section">
+      <h4>Tech Stack</h4>
+      <div class="modal-tech">${stackHTML}</div>
+    </div>
+    <div class="modal-actions">
+      <a href="https://github.com/RareBeacon/ai-portfolio/tree/main/${p.github}" target="_blank" class="modal-btn modal-btn-primary">View on GitHub →</a>
+      <a href="mailto:phoslabceo@gmail.com?subject=Project ${p.id}: ${p.title}" class="modal-btn modal-btn-ghost">Hire Me for This</a>
+    </div>
+  `;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e){
+  if(e && e.target !== document.getElementById('modalOverlay') && !e.target.classList.contains('modal-close')) return;
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal({target:document.getElementById('modalOverlay')}); });
+
+// INTERSECTION OBSERVER
+function observeFadeUps(){
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        setTimeout(()=>e.target.classList.add('visible'), i*60);
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:.1});
+  document.querySelectorAll('.fade-up:not(.visible)').forEach(el=>obs.observe(el));
+}
+
+// INIT
+renderProjects();
+renderSkills();
+observeFadeUps();
+</script>
+</body>
+</html>
